@@ -14,7 +14,7 @@
   --linea: #333333;
   --titoli: 'Playfair Display', 'Georgia', serif;
 }
-html { scroll-behavior: smooth; scroll-padding-top: 72px; background: var(--nero); }
+html { scroll-behavior: smooth; background: var(--nero); }
 body { margin: 0; overflow-x: clip; background: var(--nero); color: var(--bianco); font: 500 18px/22px 'Urbanist', sans-serif; }
 img, svg { display: block; width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
@@ -30,19 +30,25 @@ ul, dl, dd, figure { list-style: none; margin: 0; padding: 0; }
 .pulsante:hover { background: var(--bianco); color: var(--nero); }
 
 /* ---------- 3. barra ---------- */
-.barra { position: fixed; z-index: 10; inset: 0 0 auto; padding: 23px 0; color: var(--nero); font-weight: 600; transition: background .25s; }
-.barra.chiara { background: var(--bianco); }
-.barra.scura, .barra.aperta { background: var(--nero); color: var(--bianco); }
+/* niente fascia sulle parti chiare: il nero copre solo il tratto di barra che sta sul nero.
+   --da e --alto (inizio e altezza del nero) li scrive js/menu.js */
+.barra { position: fixed; z-index: 10; inset: 0 0 auto; padding: 23px 0; background: linear-gradient(#000, #000) 0 var(--da, 0px) / 100% var(--alto, 0px) no-repeat; color: var(--nero); font-weight: 600; }
+.barra.scura, .barra.aperta { color: var(--bianco); }
+.barra.aperta { background: var(--nero); }
+/* sotto la barra trasparente i contenuti sfumano, così non si accavallano al menu */
+.sfuma { -webkit-mask-image: linear-gradient(transparent var(--taglio), #000 calc(var(--taglio) + 26px)); mask-image: linear-gradient(transparent var(--taglio), #000 calc(var(--taglio) + 26px)); }
 .barra-tasto { border: 0; background: none; color: inherit; font: inherit; text-align: right; cursor: pointer; }
 .menu a { transition: color .2s; }
 .barra .menu a:hover { color: var(--arancio); }
+.barra:not(.scura, .aperta) .menu a:hover { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---------- 4. scena e home ---------- */
 /* i livelli, dal fondo: luce bianca, nome pieno, grana, silhouette, testi, vignettatura.
    La vignettatura sta sopra i testi così il nero resta nero; foto e pulsante le stanno davanti */
 .scena { position: relative; isolation: isolate; overflow: clip; padding-bottom: 88px; background: var(--bianco); color: var(--nero); }
 .palco { position: absolute; inset: 0; pointer-events: none; }
-.palco > * { position: sticky; top: 0; display: block; width: 100%; height: 100vh; height: 100svh; }
+/* lvh: lo schermo con le barre del browser nascoste. Con svh su telefono restava scoperta una striscia in basso */
+.palco > * { position: sticky; top: 0; display: block; width: 100%; height: 100vh; height: 100lvh; }
 .palco-grana { z-index: 2; }
 .palco-figura { z-index: 3; }
 .palco-vignetta { z-index: 6; }
@@ -52,11 +58,11 @@ ul, dl, dd, figure { list-style: none; margin: 0; padding: 0; }
 /* testo bianco in negativo: nero sulla luce, bianco quando passa sulla silhouette */
 .inverso { position: relative; z-index: 5; color: var(--bianco); mix-blend-mode: difference; }
 .titolone .inverso { color: var(--bianco); }
-.scena .titolone span { position: relative; z-index: 5; }
+.scena .titolone span { display: block; position: relative; z-index: 5; }
 .scena .righe-alte img { position: relative; z-index: 7; }
 /* la foto ritagliata: la colonna di mattoni separa la figura dai testi */
 .righe-alte.presentazione { row-gap: 0; }
-.colonna { align-self: end; }
+.colonna { position: relative; z-index: 7; align-self: end; }
 .colonna img { filter: drop-shadow(0 0 14px rgb(255 255 255 / .55)); }
 
 .home { position: relative; height: 100vh; height: 100svh; min-height: 600px; }
@@ -196,7 +202,7 @@ html:has(.zoom[open]) { overflow: hidden; }
 .programmi span { display: flex; align-items: center; gap: 16px; }
 .programmi img { width: 40px; height: 40px; }
 .programmi > .row { padding: 12px 0; }
-.contatti { padding: 72px 0 40px; background: var(--arancio); color: var(--nero); }
+.contatti { padding: 88px 0 40px; background: var(--arancio); color: var(--nero); }
 .contatti-riga { row-gap: 16px; align-items: center; margin-top: 56px; font-weight: 600; }
 .contatti p a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
@@ -235,7 +241,7 @@ html:has(.zoom[open]) { overflow: hidden; }
   .zoom-avanti { right: 24px; }
   .zoom-conto { bottom: 24px; }
   .prodotto + .prodotto { margin-top: 120px; }
-  .controluce { --luce-x: 74%; --luce-y: 34%; margin-top: 160px; padding-top: 72px; padding-bottom: 120px; }
+  .controluce { --luce-x: 74%; --luce-y: 34%; margin-top: 160px; padding-top: 120px; padding-bottom: 120px; }
   .controluce .righe-alte { margin-top: 40px; }
   .persona { position: absolute; right: 5%; bottom: 0; width: min(43vw, 640px); margin: 0; }
   .controluce .elenco > .row { padding: 11px 0; }
