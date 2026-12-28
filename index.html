@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Niccolò Casanova, studente di design</title>
+  <meta name="description" content="Portfolio di Niccolò Casanova: riviste, illustrazioni e oggetti.">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="img/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Urbanist:wght@500;600&display=swap">
+  <link rel="stylesheet" href="css/bootstrap-grid.css">
+  <link rel="stylesheet" href="css/stile.css">
+</head>
+<body>
+
+  <!-- ===== BARRA ===== -->
+  <nav class="barra" aria-label="Menu principale">
+    <div class="container"><div class="row align-items-center">
+      <a class="col-8 col-lg-4 barra-nome" href="#home">Niccolò Casanova</a>
+      <button class="col-4 d-lg-none barra-tasto" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <div class="col-lg-8 menu" id="menu">
+        <div class="row">
+          <a class="col-lg-3" href="#chi-sono">Chi sono</a>
+          <a class="col-lg-3" href="#progetti">Progetti</a>
+          <a class="col-lg-3" href="#strumenti">Strumenti</a>
+          <a class="col-lg-3" href="#contatti">Contatti</a>
+        </div>
+      </div>
+    </div></div>
+  </nav>
+
+  <!-- ===== SCENA: luce bianca, grana e silhouette restano ferme sullo schermo
+       dalla home fino alla fine di "Dalla carta all'oggetto" ===== -->
+  <div class="scena">
+  <div class="palco palco-grana" aria-hidden="true"><div class="grana"><i></i></div></div>
+  <div class="palco palco-figura"><canvas class="figura" role="img" aria-label="Silhouette di Niccolò in controluce"></canvas></div>
+  <div class="palco palco-vignetta" aria-hidden="true"><canvas class="vignetta"></canvas></div>
+
+  <!-- ===== HOME ===== -->
+  <header id="home" class="home">
+    <!-- il nome pieno sta dietro la silhouette, il contorno davanti:
+         fuori dalla figura è arancio su arancio e non si vede, sopra la figura resta solo lui. -->
+    <h1 class="container nome nome-pieno"><svg viewBox="0 0 1296 270" role="img" aria-label="Niccolò"><text x="-5" y="265" textLength="1306" lengthAdjust="spacing">NICCOLÒ</text></svg></h1>
+    <div class="container nome nome-contorno" aria-hidden="true"><svg viewBox="0 0 1296 270"><text x="-5" y="265" textLength="1306" lengthAdjust="spacing">NICCOLÒ</text></svg></div>
+
+    <div class="container home-testi"><div class="row align-items-end">
+      <p class="col-lg-3 home-frase inverso">Niccolò Casanova, studente di design.</p>
+      <div class="col-lg-3 offset-lg-6">
+        <p class="inverso">Progetto riviste, illustrazioni e oggetti.</p>
+        <a class="pulsante" href="#progetti">Guarda i progetti</a>
+      </div>
+    </div></div>
+  </header>
+
+    <!-- ===== CHI SONO ===== -->
+    <section id="chi-sono" class="sezione">
+      <div class="container">
+        <div class="row">
+          <h2 class="col-12 titolone"><span class="inverso">Dalla carta</span> <span>all’oggetto</span></h2>
+        </div>
+        <div class="row righe-alte presentazione">
+          <div class="col-7 col-md-6 col-lg-4 colonna"><img src="img/niccolo-colonna.webp" alt="Niccolò a braccia conserte, appoggiato a una colonna di mattoni, in bianco e nero" width="710" height="1120"></div>
+          <div class="col-5 col-md-6 col-lg-3 paragrafi inverso">
+            <p>Mi chiamo Niccolò.</p>
+            <p>Dalla Scuola del Libro di Urbino al Design all’UniRSM.</p>
+          </div>
+          <dl class="col-lg-3 offset-lg-2 elenco inverso">
+            <div class="row"><dt class="col-6 col-lg-12">Introduzione</dt><dd class="col-6 col-lg-12">Studente di design</dd></div>
+            <div class="row"><dt class="col-6 col-lg-12">Formazione</dt><dd class="col-6 col-lg-12">Urbino e San Marino</dd></div>
+            <div class="row"><dt class="col-6 col-lg-12">Graphic Design</dt><dd class="col-6 col-lg-12">RAW, FOMO</dd></div>
+            <div class="row"><dt class="col-6 col-lg-12">Graphic Illustration</dt><dd class="col-6 col-lg-12">Sedia Markus</dd></div>
+            <div class="row"><dt class="col-6 col-lg-12">Product Design</dt><dd class="col-6 col-lg-12">Pulisci scarpe</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <main>
+
+    <!-- ===== INDICE: un tipo di progetto per riga ===== -->
+    <section id="progetti" class="sezione">
+      <div class="container">
+        <div class="row">
+          <h2 class="col-12 titolone">I miei <span>progetti</span></h2>
+        </div>
+        <div class="indice">
+          <a class="row" href="#graphic-design"><span class="col-3 cifra">01</span><span class="col-9 col-md-3 voce">Graphic Design</span><span class="col-9 offset-3 col-md-3 offset-md-0">RAW, FOMO</span><span class="col-3 d-none d-md-block"><img src="img/raw-2.jpg" alt="" loading="lazy"></span></a>
+          <a class="row" href="#illustration"><span class="col-3 cifra">02</span><span class="col-9 col-md-3 voce">Graphic Illustration</span><span class="col-9 offset-3 col-md-3 offset-md-0">Sedia Markus</span><span class="col-3 d-none d-md-block"><img class="intera" src="img/sedia-colore.svg" alt="" loading="lazy"></span></a>
+          <a class="row" href="#product-design"><span class="col-3 cifra">03</span><span class="col-9 col-md-3 voce">Product Design</span><span class="col-9 offset-3 col-md-3 offset-md-0">Pulisci scarpe</span><span class="col-3 d-none d-md-block"><img src="img/pulisci-scarpe-1.jpg" alt="" loading="lazy"></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PER AGGIUNGERE UN PROGETTO: copia un <article class="prodotto"> intero dentro il suo tipo,
+         cambia id, titolo, genere, descrizione e immagini, poi aggiungi il nome nell'indice qui sopra. -->
+
+    <!-- ===== 01 GRAPHIC DESIGN ===== -->
+    <section id="graphic-design" class="sezione tipo">
+      <div class="container">
+        <div class="row"><h2 class="col-12 titolone">Graphic <span>Design</span></h2></div>
+
+        <article id="raw" class="prodotto">
+          <div class="row testata">
+            <h3 class="col-lg-6 titolo">RAW</h3>
+            <p class="col-lg-3 genere">Rivista</p>
+            <p class="col-lg-3">Rivista di design, quattro copertine per quattro stagioni.</p>
+          </div>
+          <!-- le quattro riviste in 3D: seguono il mouse, su telefono lo scorrimento (js/riviste.js) -->
+          <div class="riviste" role="img" aria-label="Le quattro copertine di RAW come riviste vere, in piedi una accanto all’altra">
+            <div class="rivista" style="--dorso: #FBF3DE"><div class="rivista-corpo"><i class="dorso"></i><i class="pagine-destra"></i><i class="pagine-sopra"></i><i class="pagine-sotto"></i><div class="copertina"><img src="img/raw-1.jpg" alt="" width="1200" height="1702" loading="lazy" draggable="false"></div></div></div>
+            <div class="rivista" style="--dorso: #568CB0"><div class="rivista-corpo"><i class="dorso"></i><i class="pagine-destra"></i><i class="pagine-sopra"></i><i class="pagine-sotto"></i><div class="copertina"><img src="img/raw-2.jpg" alt="" width="1200" height="1702" loading="lazy" draggable="false"></div></div></div>
+            <div class="rivista" style="--dorso: #FEA708"><div class="rivista-corpo"><i class="dorso"></i><i class="pagine-destra"></i><i class="pagine-sopra"></i><i class="pagine-sotto"></i><div class="copertina"><img src="img/raw-3.jpg" alt="" width="1200" height="1702" loading="lazy" draggable="false"></div></div></div>
+            <div class="rivista" style="--dorso: #7B0C01"><div class="rivista-corpo"><i class="dorso"></i><i class="pagine-destra"></i><i class="pagine-sopra"></i><i class="pagine-sotto"></i><div class="copertina"><img src="img/raw-4.jpg" alt="" width="1200" height="1702" loading="lazy" draggable="false"></div></div></div>
+          </div>
+          <div class="row griglia">
+            <figure class="col-6 col-lg-3"><img src="img/raw-1.jpg" alt="Copertina di RAW volume 01" width="1200" height="1702" loading="lazy"><figcaption>Primavera</figcaption></figure>
+            <figure class="col-6 col-lg-3"><img src="img/raw-2.jpg" alt="Copertina di RAW volume 02" width="1200" height="1702" loading="lazy"><figcaption>Estate</figcaption></figure>
+            <figure class="col-6 col-lg-3"><img src="img/raw-3.jpg" alt="Copertina di RAW volume 03" width="1200" height="1702" loading="lazy"><figcaption>Autunno</figcaption></figure>
+            <figure class="col-6 col-lg-3"><img src="img/raw-4.jpg" alt="Copertina di RAW volume 04" width="1200" height="1702" loading="lazy"><figcaption>Inverno</figcaption></figure>
+          </div>
+        </article>
+
+        <article id="fomo" class="prodotto">
+          <div class="row testata">
+            <h3 class="col-lg-6 titolo">FOMO</h3>
+            <p class="col-lg-3 genere">Identità visiva</p>
+            <p class="col-lg-3">Identità visiva e manifesti per un’app dedicata alla vita notturna.</p>
+          </div>
+          <div class="row griglia">
+            <div class="col-md-4"><img class="manifesto" src="img/fomo-1.jpg" alt="Manifesto FOMO nero con quattro fotografie viola" width="841" height="1190" loading="lazy"></div>
+            <div class="col-md-4"><img class="manifesto" src="img/fomo-2.jpg" alt="Manifesto FOMO con due volti, viola e arancione" width="1200" height="1697" loading="lazy"></div>
+            <div class="col-md-4"><img class="manifesto" src="img/fomo-3.jpg" alt="Manifesto FOMO con il logo grande" width="1200" height="1697" loading="lazy"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 02 GRAPHIC ILLUSTRATION ===== -->
+    <section id="illustration" class="sezione tipo">
+      <div class="container">
+        <div class="row"><h2 class="col-12 titolone">Graphic <span>Illustration</span></h2></div>
+
+        <article id="sedia" class="prodotto">
+          <div class="row testata">
+            <h3 class="col-lg-6 titolo">Sedia Markus</h3>
+            <p class="col-lg-3 genere">Disegno vettoriale</p>
+            <p class="col-lg-3">La sedia di IKEA ricostruita in Illustrator.</p>
+          </div>
+          <div class="row griglia">
+            <figure class="col-md-4"><div class="riquadro"><img src="img/sedia-tratto.svg" alt="La sedia disegnata solo al tratto" loading="lazy"></div><figcaption>Tratto</figcaption></figure>
+            <figure class="col-md-4"><div class="riquadro"><img src="img/sedia-colore.svg" alt="La sedia con i colori piatti, azzurra" loading="lazy"></div><figcaption>Colore</figcaption></figure>
+            <figure class="col-md-4"><div class="riquadro"><img src="img/sedia-grigia.webp" alt="La sedia grigia finita, con luci e ombre" loading="lazy"></div><figcaption>Illustrazione finita</figcaption></figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 03 PRODUCT DESIGN ===== -->
+    <section id="product-design" class="sezione tipo">
+      <div class="container">
+        <div class="row"><h2 class="col-12 titolone">Product <span>Design</span></h2></div>
+
+        <article id="pulisci-scarpe" class="prodotto">
+          <div class="row testata">
+            <h3 class="col-lg-6 titolo">Pulisci scarpe</h3>
+            <p class="col-lg-3 genere">Upcycling</p>
+            <p class="col-lg-3">Un oggetto utile, costruito con materiali di scarto.</p>
+          </div>
+          <div class="row griglia">
+            <figure class="col-md-6"><img class="foto" src="img/bozzetti.jpg" alt="Bozzetti a matita del pulisci scarpe" loading="lazy"><figcaption>Bozzetti</figcaption></figure>
+            <figure class="col-md-6"><img class="foto" src="img/laboratorio.jpg" alt="La lamiera lavorata a mano in laboratorio" loading="lazy"><figcaption>Laboratorio</figcaption></figure>
+            <figure class="col-md-6"><img class="foto" src="img/pulisci-scarpe-1.jpg" alt="Il pulisci scarpe in legno e lamiera" loading="lazy"></figure>
+            <figure class="col-md-6"><img class="foto" src="img/pulisci-scarpe-2.jpg" alt="Una scarpa appoggiata sul pulisci scarpe" loading="lazy"></figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== STRUMENTI: stessa luce della scena iniziale. Tre livelli sovrapposti:
+         silhouette, luce dello schermo, riflesso sulle lenti. Gli ultimi due lampeggiano (css, punto 7) ===== -->
+    <section id="strumenti" class="sezione controluce">
+      <div class="grana" aria-hidden="true"><i></i></div>
+      <div class="container">
+        <div class="row">
+          <h2 class="col-12 titolone">Strumenti <span>di lavoro</span></h2>
+        </div>
+        <div class="row righe-alte">
+          <div class="col-lg-5">
+            <h3 class="computer">MacBook M4 Pro</h3>
+            <ul class="elenco programmi">
+              <li class="row"><span class="col-12"><img src="img/photoshop.png" alt="" width="40" height="40">Photoshop</span></li>
+              <li class="row"><span class="col-12"><img src="img/illustrator.png" alt="" width="40" height="40">Illustrator</span></li>
+              <li class="row"><span class="col-12"><img src="img/indesign.png" alt="" width="40" height="40">InDesign</span></li>
+              <li class="row"><span class="col-12"><img src="img/premiere.png" alt="" width="40" height="40">Premiere</span></li>
+              <li class="row"><span class="col-12"><img src="img/lightroom.png" alt="" width="40" height="40">Lightroom</span></li>
+              <li class="row"><span class="col-12"><img src="img/figma.png" alt="" width="40" height="40">Figma</span></li>
+              <li class="row"><span class="col-12"><img src="img/vscode.png" alt="" width="40" height="40">VS Code</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="persona">
+        <img src="img/niccolo-pc.webp" alt="Silhouette di Niccolò di profilo con gli occhiali Oakley e il portatile aperto in mano: lo schermo si riflette sulle lenti" width="1536" height="2208" loading="lazy">
+        <img class="persona-luce" src="img/niccolo-pc-luce.webp" alt="" width="1536" height="2208" loading="lazy">
+        <img class="persona-riflesso" src="img/niccolo-pc-riflesso.webp" alt="" width="1536" height="2208" loading="lazy">
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== CONTATTI ===== -->
+  <footer id="contatti" class="contatti">
+    <div class="container">
+      <div class="row">
+        <h2 class="col-12 titolone">Hai un progetto in mente? Parliamone.</h2>
+      </div>
+      <div class="row contatti-riga">
+        <p class="col-lg-3">Niccolò Casanova, 2026</p>
+        <p class="col-lg-3"><a href="#home">Torna all’inizio</a></p>
+        <p class="col-lg-3"><a href="mailto:nicco.casanova@gmail.com">nicco.casanova@gmail.com</a></p>
+        <div class="col-lg-3"><a class="pulsante" href="mailto:nicco.casanova@gmail.com">Scrivimi</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== IMMAGINE INGRANDITA: si apre cliccando un'immagine dei progetti (js/zoom.js) ===== -->
+  <dialog id="zoom" class="zoom" aria-label="Immagine ingrandita">
+    <div class="zoom-scena"><img alt="" draggable="false"></div>
+    <button class="zoom-tasto zoom-chiudi" type="button" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
+    <button class="zoom-tasto zoom-indietro" type="button" aria-label="Immagine precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3M10 5L3 12L10 19"/></svg></button>
+    <button class="zoom-tasto zoom-avanti" type="button" aria-label="Immagine successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21M14 5L21 12L14 19"/></svg></button>
+    <p class="zoom-conto" aria-live="polite"></p>
+  </dialog>
+
+  <script src="js/menu.js"></script>
+  <script src="js/sagoma-dati.js"></script>
+  <script src="js/sagoma.js"></script>
+  <script src="js/riviste.js"></script>
+  <script src="js/zoom.js"></script>
+</body>
+</html>

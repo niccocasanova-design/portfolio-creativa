@@ -1,0 +1,243 @@
+/* stile.css: portfolio creativo di Niccolò Casanova
+   1. colori e base   2. testi   3. barra   4. scena e home   5. sezioni
+   6. progetti   7. strumenti e contatti   8. desktop
+   Le colonne sono quelle di Bootstrap (12 colonne, spazio di 24px):
+   qui non si sposta niente a mano, si decide solo l'aspetto. */
+
+/* ---------- 1. colori e base ---------- */
+:root {
+  --arancio: #FF4C12;
+  --arancio-chiaro: #FF7A2E;
+  --nero: #000000;
+  --bianco: #FFFFFF;
+  --grigio: #A8A8A8;
+  --linea: #333333;
+  --titoli: 'Playfair Display', 'Georgia', serif;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 72px; background: var(--nero); }
+body { margin: 0; overflow-x: clip; background: var(--nero); color: var(--bianco); font: 500 18px/22px 'Urbanist', sans-serif; }
+img, svg { display: block; width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+ul, dl, dd, figure { list-style: none; margin: 0; padding: 0; }
+:focus-visible { outline: 2px solid var(--bianco); outline-offset: 4px; }
+
+/* ---------- 2. testi ---------- */
+.titolone, .titolo { font-family: var(--titoli); font-weight: 500; text-transform: uppercase; letter-spacing: -.025em; line-height: 1; text-wrap: balance; }
+.titolone { font-size: clamp(44px, 9.4vw, 136px); }
+.titolo { font-size: clamp(40px, 6.4vw, 88px); }
+.titolone span { color: var(--arancio); }
+.pulsante { display: inline-block; padding: 12px 24px; border-radius: 30px; background: var(--nero); color: var(--bianco); font-weight: 600; transition: background .2s, color .2s; }
+.pulsante:hover { background: var(--bianco); color: var(--nero); }
+
+/* ---------- 3. barra ---------- */
+.barra { position: fixed; z-index: 10; inset: 0 0 auto; padding: 23px 0; color: var(--nero); font-weight: 600; transition: background .25s; }
+.barra.chiara { background: var(--bianco); }
+.barra.scura, .barra.aperta { background: var(--nero); color: var(--bianco); }
+.barra-tasto { border: 0; background: none; color: inherit; font: inherit; text-align: right; cursor: pointer; }
+.menu a { transition: color .2s; }
+.barra .menu a:hover { color: var(--arancio); }
+
+/* ---------- 4. scena e home ---------- */
+/* i livelli, dal fondo: luce bianca, nome pieno, grana, silhouette, testi, vignettatura.
+   La vignettatura sta sopra i testi così il nero resta nero; foto e pulsante le stanno davanti */
+.scena { position: relative; isolation: isolate; overflow: clip; padding-bottom: 88px; background: var(--bianco); color: var(--nero); }
+.palco { position: absolute; inset: 0; pointer-events: none; }
+.palco > * { position: sticky; top: 0; display: block; width: 100%; height: 100vh; height: 100svh; }
+.palco-grana { z-index: 2; }
+.palco-figura { z-index: 3; }
+.palco-vignetta { z-index: 6; }
+.grana { overflow: hidden; -webkit-mask: radial-gradient(circle at var(--luce-x, 50%) var(--luce-y, 45%), rgba(0, 0, 0, .08) 15%, rgba(0, 0, 0, .7) 90%); mask: radial-gradient(circle at var(--luce-x, 50%) var(--luce-y, 45%), rgba(0, 0, 0, .08) 15%, rgba(0, 0, 0, .7) 90%); }
+.grana i { position: absolute; inset: -200px; background: url(../img/grana.svg); }
+
+/* testo bianco in negativo: nero sulla luce, bianco quando passa sulla silhouette */
+.inverso { position: relative; z-index: 5; color: var(--bianco); mix-blend-mode: difference; }
+.titolone .inverso { color: var(--bianco); }
+.scena .titolone span { position: relative; z-index: 5; }
+.scena .righe-alte img { position: relative; z-index: 7; }
+/* la foto ritagliata: la colonna di mattoni separa la figura dai testi */
+.righe-alte.presentazione { row-gap: 0; }
+.colonna { align-self: end; }
+.colonna img { filter: drop-shadow(0 0 14px rgb(255 255 255 / .55)); }
+
+.home { position: relative; height: 100vh; height: 100svh; min-height: 600px; }
+.nome { position: absolute; inset: 51% 0 auto; }
+.nome svg { overflow: visible; }
+.nome text { font-family: var(--titoli); font-weight: 600; font-size: 288px; }
+.nome-pieno { z-index: 1; }
+.nome-contorno { z-index: 4; }
+.nome-pieno svg { fill: var(--arancio); }
+.nome-contorno svg { fill: none; stroke: var(--arancio); stroke-width: 5; }
+.home-testi { position: absolute; inset: auto 0 32px; }
+.home-testi .row { row-gap: 16px; }
+.home-frase { font: 500 28px/34px var(--titoli); text-wrap: balance; }
+.home .pulsante { position: relative; z-index: 7; margin-top: 20px; background: var(--arancio); color: var(--nero); }
+.home .pulsante:hover { background: var(--nero); color: var(--bianco); }
+
+/* lo spazio in cui la figura gira da sola prima che arrivi il titolo */
+#chi-sono { margin-top: 110vh; }
+.scena .elenco dd { color: #B4B4B4; }
+
+/* l'apertura: la figura sale e il contorno compare sopra di lei; la grana vibra */
+@media (prefers-reduced-motion: no-preference) {
+  .figura { animation: sali 1.1s cubic-bezier(.16, 1, .3, 1) both; }
+  .nome-contorno { animation: compari .7s .7s both; }
+  .grana i { animation: vibra .8s steps(1) infinite; }
+}
+@keyframes sali { from { translate: 0 100%; } }
+@keyframes compari { from { opacity: 0; } }
+@keyframes vibra {
+  12% { translate: -90px 60px; } 25% { translate: 70px -120px; } 37% { translate: 130px 90px; } 50% { translate: -150px -40px; }
+  62% { translate: 40px 150px; } 75% { translate: -60px -160px; } 87% { translate: 160px -70px; }
+}
+
+/* ---------- 5. sezioni ---------- */
+.sezione { padding: 88px 0 0; }
+.righe-alte { row-gap: 40px; margin-top: 40px; }
+.paragrafi p + p { margin-top: 20px; }
+
+/* elenco a righe: la linea va da bordo a bordo della colonna */
+.elenco { padding-left: calc(var(--bs-gutter-x) * .5); padding-right: calc(var(--bs-gutter-x) * .5); }
+.elenco > .row { position: relative; align-items: center; padding: 18px 0; }
+.elenco > .row::before, .indice > .row::before { content: ''; position: absolute; top: 0; left: calc(var(--bs-gutter-x) * .5); right: calc(var(--bs-gutter-x) * .5); width: auto; max-width: none; padding: 0; margin: 0; border-top: 1px solid var(--linea); }
+.elenco dd { color: var(--grigio); }
+
+/* indice dei progetti */
+.indice { margin-top: 40px; }
+.indice > .row { position: relative; align-items: center; padding: 20px 0; transition: color .2s; }
+.indice .cifra { font: 500 clamp(52px, 11vw, 150px)/.9 'Urbanist', sans-serif; letter-spacing: -.05em; }
+.indice .voce { font: 500 clamp(26px, 2.4vw, 34px)/1.15 var(--titoli); }
+.indice img { aspect-ratio: 16 / 9; object-fit: cover; background: var(--bianco); }
+.indice .intera { object-fit: contain; padding: 8px; }
+.indice > .row:hover { color: var(--arancio); }
+
+/* ---------- 6. progetti ---------- */
+.prodotto { padding-top: 56px; }
+.prodotto + .prodotto { margin-top: 56px; border-top: 1px solid var(--linea); }
+.genere { color: var(--arancio); }
+.testata { row-gap: 16px; align-items: end; }
+.griglia { row-gap: 24px; margin-top: 32px; }
+figcaption { margin-top: 10px; color: var(--grigio); }
+.manifesto { aspect-ratio: 1200 / 1697; object-fit: cover; outline: 1px solid var(--linea); outline-offset: -1px; }
+.riquadro { display: grid; place-items: center; aspect-ratio: 4 / 5; background: #EDEDED; }
+.riquadro img { width: auto; height: 82%; min-height: 0; max-width: 82%; object-fit: contain; }
+.foto { aspect-ratio: 3 / 2; object-fit: cover; }
+
+/* al passaggio del mouse le immagini crescono appena */
+.prodotto .griglia img { cursor: zoom-in; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .prodotto .griglia img, .indice img, .programmi img { transition: scale .4s cubic-bezier(.2, .7, .2, 1); }
+  .prodotto .griglia img:hover, .indice > .row:hover img { scale: 1.04; }
+  .programmi img:hover { scale: 1.12; }
+}
+
+/* riviste in 3D: --s è lo spessore, --rx e --ry l'inclinazione (le scrive js/riviste.js).
+   Su telefono si sovrappongono a ventaglio, da tablet in su stanno in fila */
+.riviste { --s: 7px; --rx: 6deg; --ry: -28deg; display: flex; justify-content: center; margin-top: 32px; padding: 24px 0; touch-action: pan-y; }
+.rivista { flex: none; width: 37%; perspective: 1100px; }
+.rivista + .rivista { margin-left: -16%; }
+.rivista-corpo { position: relative; aspect-ratio: 1200 / 1702; transform-style: preserve-3d; transform: translateZ(var(--su, 0px)) rotateX(var(--rx)) rotateY(var(--ry)); transition: --su .4s; }
+.rivista-corpo > * { position: absolute; backface-visibility: hidden; }
+.copertina { inset: 0; transform: translateZ(calc(var(--s) / 2)); }
+.copertina img { height: 100%; object-fit: cover; }
+/* la piega vicino al dorso e la luce radente, come nel mockup */
+.copertina::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / .32), rgb(255 255 255 / .28) 1.4%, rgb(0 0 0 / .16) 3.4%, rgb(255 255 255 / .1) 8%, transparent 18%, transparent 70%, rgb(0 0 0 / .14)); }
+.dorso, .pagine-destra { top: 0; bottom: 0; left: 50%; width: var(--s); margin-left: calc(var(--s) / -2); }
+.dorso { background: linear-gradient(rgb(0 0 0 / .3), rgb(0 0 0 / .3)) var(--dorso); }
+.pagine-destra { background: repeating-linear-gradient(90deg, #F4F1EA 0 1px, #BDB8AE 1px 2px); }
+.pagine-sopra, .pagine-sotto { left: 0; right: 0; top: 50%; height: var(--s); margin-top: calc(var(--s) / -2); background: repeating-linear-gradient(#F4F1EA 0 1px, #BDB8AE 1px 2px); }
+@property --su { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@media (min-width: 768px) {
+  .riviste { --s: 12px; gap: 24px; margin-top: 48px; padding: 32px 0; }
+  .rivista { flex: 1; width: auto; }
+  .rivista + .rivista { margin-left: 0; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .rivista:hover { --su: 70px; z-index: 1; } }
+
+/* immagine ingrandita: --l, --a e --max (larghezza, altezza e larghezza massima) li scrive js/zoom.js */
+html:has(.zoom[open]) { overflow: hidden; }
+.zoom { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: rgba(0, 0, 0, .95); color: var(--bianco); }
+.zoom[open] { display: grid; place-items: center; }
+.zoom::backdrop { background: none; }
+.zoom-scena { perspective: 1800px; }
+.zoom-scena img { width: min(88vw, 76vh * var(--l) / var(--a), var(--max)); aspect-ratio: var(--l) / var(--a); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; will-change: transform; }
+.zoom-scena img.presa { cursor: grabbing; }
+.zoom-scena img.su-chiaro { background: #EDEDED; }
+.zoom-tasto { position: absolute; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--arancio); color: var(--nero); cursor: pointer; transition: background .2s; }
+.zoom-tasto:hover { background: var(--bianco); }
+.zoom-tasto svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; }
+.zoom-chiudi { top: 16px; right: 16px; }
+.zoom-indietro { bottom: 20px; left: 16px; }
+.zoom-avanti { bottom: 20px; right: 16px; }
+.zoom-conto { position: absolute; bottom: 31px; left: 80px; right: 80px; margin: 0; text-align: center; }
+
+/* ---------- 7. strumenti e contatti ---------- */
+/* la stessa luce della scena, ferma: il centro sta dietro il computer */
+.controluce { --luce-x: 50%; --luce-y: 74%; position: relative; isolation: isolate; overflow: clip; margin-top: 88px; padding-bottom: 0; color: var(--nero); background: radial-gradient(circle at var(--luce-x) var(--luce-y), #FFFFFF 16%, #F2F2F2 34%, #D4D4D4 58%, #ADADAD 82%, #8A8A8A); }
+.controluce .grana { position: absolute; inset: 0; z-index: -1; }
+.controluce figcaption { color: #2B2B2B; }
+.controluce .elenco > .row::before { border-color: #8A8A8A; }
+.computer { margin: 0 0 24px; font: 500 clamp(26px, 2.4vw, 34px)/1.15 var(--titoli); font-variant-numeric: lining-nums; }
+
+/* la silhouette con il portatile, tagliata alle ginocchia dal bordo della sezione */
+.persona { position: relative; width: min(100%, 560px); margin: 24px auto 0; pointer-events: none; }
+.persona img + img { position: absolute; inset: 0; }
+/* alone bianco attorno alla sagoma, come nella home */
+.persona img:first-child { filter: drop-shadow(0 0 5px rgb(255 255 255 / .9)) drop-shadow(0 0 22px rgb(255 255 255 / .75)); }
+/* penombra dietro il portatile: senza, la luce bianca dello schermo sparirebbe sul fondo bianco */
+.persona::before { content: ''; position: absolute; z-index: -1; left: -45%; top: -12%; width: 150%; height: 90%; background: radial-gradient(closest-side, rgb(0 0 0 / .42), rgb(0 0 0 / .3) 40%, rgb(0 0 0 / .1) 75%, transparent); }
+/* lo schermo cambia immagine: la luce oscilla piano, il riflesso sulle lenti di più (meno di 3 lampi al secondo) */
+@media (prefers-reduced-motion: no-preference) {
+  .persona-luce { animation: schermo 5s linear infinite; }
+  .persona-riflesso { animation: riflesso 5s linear infinite; }
+}
+@keyframes schermo { 0%, 18%, 30%, 52%, 72%, 100% { opacity: 1; } 22%, 26% { opacity: .38; } 56% { opacity: .5; } 60% { opacity: .92; } 64%, 68% { opacity: .28; } 88% { opacity: .8; } }
+@keyframes riflesso { 0%, 18%, 30%, 52%, 72%, 100% { opacity: 1; } 22%, 26% { opacity: .22; } 56% { opacity: .35; } 60% { opacity: .9; } 64%, 68% { opacity: .1; } 88% { opacity: .7; } }
+.programmi { padding: 0; }
+.programmi span { display: flex; align-items: center; gap: 16px; }
+.programmi img { width: 40px; height: 40px; }
+.programmi > .row { padding: 12px 0; }
+.contatti { padding: 72px 0 40px; background: var(--arancio); color: var(--nero); }
+.contatti-riga { row-gap: 16px; align-items: center; margin-top: 56px; font-weight: 600; }
+.contatti p a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 991px) {
+  .menu { display: none; padding-top: 24px; font: 500 36px/52px var(--titoli); }
+  .aperta .menu { display: block; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---------- 8. desktop ---------- */
+@media (min-width: 992px) {
+  .sezione { padding-top: 160px; }
+  .righe-alte, .indice { margin-top: 72px; }
+  .griglia { margin-top: 48px; }
+
+  .home { min-height: 680px; }
+  .nome { top: 36%; }
+  .nome-contorno svg { stroke-width: 2; }
+  .home-testi { bottom: 48px; }
+
+  .elenco > .row { padding: 22px 0; }
+  .scena { padding-bottom: 0; } /* la colonna poggia sul fondo della sezione */
+  .presentazione .elenco { padding-bottom: 72px; }
+  /* qui i testi stanno di fianco alla figura: nero pieno, più leggibile sulla vignettatura */
+  .paragrafi.inverso, .elenco.inverso { color: var(--nero); mix-blend-mode: normal; }
+  .scena .elenco dd { color: #2B2B2B; }
+  .scena .elenco > .row::before { border-color: #8A8A8A; }
+  .scena .elenco > .row { padding: 14px 0; }
+  .contatti { padding-top: 120px; }
+  .prodotto { padding-top: 88px; }
+  .zoom-scena img { width: min(100vw - 208px, 82vh * var(--l) / var(--a), var(--max)); }
+  .zoom-tasto { width: 56px; height: 56px; }
+  .zoom-chiudi { top: 24px; right: 24px; }
+  .zoom-indietro, .zoom-avanti { bottom: calc(50% - 28px); }
+  .zoom-indietro { left: 24px; }
+  .zoom-avanti { right: 24px; }
+  .zoom-conto { bottom: 24px; }
+  .prodotto + .prodotto { margin-top: 120px; }
+  .controluce { --luce-x: 74%; --luce-y: 34%; margin-top: 160px; padding-top: 72px; padding-bottom: 120px; }
+  .controluce .righe-alte { margin-top: 40px; }
+  .persona { position: absolute; right: 5%; bottom: 0; width: min(43vw, 640px); margin: 0; }
+  .controluce .elenco > .row { padding: 11px 0; }
+  .contatti-riga { margin-top: 120px; }
+}
