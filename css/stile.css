@@ -112,8 +112,6 @@ ul, dl, dd, figure { list-style: none; margin: 0; padding: 0; }
 .indice > .row { position: relative; align-items: center; padding: 20px 0; transition: color .2s; }
 .indice .cifra { font: 500 clamp(52px, 11vw, 150px)/.9 'Urbanist', sans-serif; letter-spacing: -.05em; }
 .indice .voce { font: 500 clamp(26px, 2.4vw, 34px)/1.15 var(--titoli); }
-.indice img { aspect-ratio: 16 / 9; object-fit: cover; background: var(--bianco); }
-.indice .intera { object-fit: contain; padding: 8px; }
 .indice > .row:hover { color: var(--arancio); }
 
 /* ---------- 6. progetti ---------- */
@@ -131,8 +129,8 @@ figcaption { margin-top: 10px; color: var(--grigio); }
 /* al passaggio del mouse le immagini crescono appena */
 .prodotto .griglia img { cursor: zoom-in; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .prodotto .griglia img, .indice img, .programmi img { transition: scale .4s cubic-bezier(.2, .7, .2, 1); }
-  .prodotto .griglia img:hover, .indice > .row:hover img { scale: 1.04; }
+  .prodotto .griglia img, .programmi img { transition: scale .4s cubic-bezier(.2, .7, .2, 1); }
+  .prodotto .griglia img:hover { scale: 1.04; }
   .programmi img:hover { scale: 1.12; }
 }
 
