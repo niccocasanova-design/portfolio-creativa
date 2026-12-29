@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Urbanist:wght@500;600&display=swap">
   <link rel="stylesheet" href="css/bootstrap-grid.css">
-  <link rel="stylesheet" href="css/stile.css?v=8">
+  <link rel="stylesheet" href="css/stile.css?v=9">
 </head>
 <body>
 
@@ -86,9 +86,24 @@
         <div class="row">
           <h2 class="col-12 titolone">I miei <span>progetti</span></h2>
         </div>
+        <!-- cliccando su un tipo si apre la scaletta dei suoi progetti. Per aggiungerne uno: copia un <li>
+             e aggiorna il numero di progetti nella riga sopra -->
         <div class="indice">
-          <a class="row" href="#graphic-design"><span class="col-3 cifra">01</span><span class="col-9 col-md-6 voce">Graphic Design</span><span class="col-9 offset-3 col-md-3 offset-md-0">RAW, FOMO, Bunker Studios, Incendi in Sicilia</span></a>
-          <a class="row" href="#illustration"><span class="col-3 cifra">02</span><span class="col-9 col-md-6 voce">Graphic Illustration</span><span class="col-9 offset-3 col-md-3 offset-md-0">Sedia Markus</span></a>
+          <details>
+            <summary class="row"><span class="col-3 cifra">01</span><span class="col-9 col-md-6 voce">Graphic Design<svg class="freccetta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500L12 16.500L20 8.500"/></svg></span><span class="col-9 offset-3 col-md-3 offset-md-0">4 progetti</span></summary>
+            <ul class="scaletta">
+              <li><a class="row" href="#raw"><span class="col-9 offset-3 col-md-6 voce">RAW</span><span class="col-9 offset-3 col-md-3 offset-md-0">Rivista</span></a></li>
+              <li><a class="row" href="#fomo"><span class="col-9 offset-3 col-md-6 voce">FOMO</span><span class="col-9 offset-3 col-md-3 offset-md-0">Identità visiva</span></a></li>
+              <li><a class="row" href="#bunker"><span class="col-9 offset-3 col-md-6 voce">Bunker Studios</span><span class="col-9 offset-3 col-md-3 offset-md-0">Grafica per felpe</span></a></li>
+              <li><a class="row" href="#leporello"><span class="col-9 offset-3 col-md-6 voce">Incendi in Sicilia</span><span class="col-9 offset-3 col-md-3 offset-md-0">Leporello</span></a></li>
+            </ul>
+          </details>
+          <details>
+            <summary class="row"><span class="col-3 cifra">02</span><span class="col-9 col-md-6 voce">Graphic Illustration<svg class="freccetta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500L12 16.500L20 8.500"/></svg></span><span class="col-9 offset-3 col-md-3 offset-md-0">1 progetto</span></summary>
+            <ul class="scaletta">
+              <li><a class="row" href="#sedia"><span class="col-9 offset-3 col-md-6 voce">Sedia Markus</span><span class="col-9 offset-3 col-md-3 offset-md-0">Disegno vettoriale</span></a></li>
+            </ul>
+          </details>
         </div>
       </div>
     </section>
@@ -188,7 +203,7 @@
           <div class="row testata">
             <h3 class="col-lg-6 titolo">Incendi in Sicilia</h3>
             <p class="col-lg-3 genere">Leporello</p>
-            <p class="col-lg-3">Un racconto in undici pannelli piegati a fisarmonica, sugli incendi che hanno colpito l’isola.</p>
+            <p class="col-lg-3">Un racconto in dodici pannelli piegati a fisarmonica, sugli incendi che hanno colpito l’isola.</p>
           </div>
           <!-- il leporello in 3D: scorrendo di lato si apre, passa tutti i pannelli, si richiude,
                gira su se stesso e ricomincia (js/leporello.js) -->
@@ -203,8 +218,9 @@
             <div class="pannello"><img src="img/leporello/07.webp" alt="Testo sugli incendi, con la frase del titolo che continua dalla pagina prima" width="1200" height="846" loading="lazy" draggable="false"><b></b><i></i></div>
             <div class="pannello"><img src="img/leporello/08.webp" alt="Collage di alberi e di un palazzo con finestre ad arco" width="1200" height="846" loading="lazy" draggable="false"><b></b><i></i></div>
             <div class="pannello"><img src="img/leporello/09.webp" alt="Collage con una cupola, un campanile e tronchi d’albero" width="1200" height="846" loading="lazy" draggable="false"><b></b><i></i></div>
-            <div class="pannello"><img src="img/leporello/10.webp" alt="Testo sugli incendi a Catania e sull’allerta rossa" width="1200" height="846" loading="lazy" draggable="false"><b></b><i></i></div>
-            <div class="pannello"><img src="img/leporello/11.webp" alt="Collage di un tempio greco e di rovine" width="1200" height="846" loading="lazy" draggable="false"><b></b><i></i></div>
+            <div class="pannello"><img src="img/leporello/10.webp?v=2" alt="Testo sugli incendi a Catania e sull’allerta rossa" width="1200" height="846" loading="lazy" draggable="false"><b></b><i></i></div>
+            <div class="pannello"><img src="img/leporello/vuota.webp" alt="Pagina vuota, solo carta grigia" width="1200" height="846" loading="lazy" draggable="false"><b></b><i></i></div>
+            <div class="pannello"><img src="img/leporello/11.webp" alt="Copertina finale: collage di un tempio greco e di rovine" width="1200" height="846" loading="lazy" draggable="false"><b></b><i></i></div>
           </div></div>
           <p class="leporello-nota"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M8 6L2 12L8 18M24 6L30 12L24 18M2 12H30"/></svg>Scorri per aprirlo</p>
           <!-- lo stesso leporello steso: le pagine sono attaccate una all'altra (js/nastro.js) -->
@@ -220,8 +236,9 @@
               <figure><img src="img/leporello/07.webp" alt="Testo sugli incendi, con la frase del titolo che continua dalla pagina prima" width="1200" height="846" loading="lazy"></figure>
               <figure><img src="img/leporello/08.webp" alt="Collage di alberi e di un palazzo con finestre ad arco" width="1200" height="846" loading="lazy"></figure>
               <figure><img src="img/leporello/09.webp" alt="Collage con una cupola, un campanile e tronchi d’albero" width="1200" height="846" loading="lazy"></figure>
-              <figure><img src="img/leporello/10.webp" alt="Testo sugli incendi a Catania e sull’allerta rossa" width="1200" height="846" loading="lazy"></figure>
-              <figure><img src="img/leporello/11.webp" alt="Collage di un tempio greco e di rovine" width="1200" height="846" loading="lazy"></figure>
+              <figure><img src="img/leporello/10.webp?v=2" alt="Testo sugli incendi a Catania e sull’allerta rossa" width="1200" height="846" loading="lazy"></figure>
+              <figure><img src="img/leporello/vuota.webp" alt="Pagina vuota, solo carta grigia" width="1200" height="846" loading="lazy"></figure>
+              <figure><img src="img/leporello/11.webp" alt="Copertina finale: collage di un tempio greco e di rovine" width="1200" height="846" loading="lazy"></figure>
             </div>
           </div>
         </article>

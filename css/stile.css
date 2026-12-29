@@ -106,18 +106,32 @@ ul, dl, dd, figure { list-style: none; margin: 0; padding: 0; }
 /* elenco a righe: la linea va da bordo a bordo della colonna */
 .elenco { padding-left: calc(var(--bs-gutter-x) * .5); padding-right: calc(var(--bs-gutter-x) * .5); }
 .elenco > .row { position: relative; align-items: center; padding: 18px 0; }
-.elenco > .row::before, .indice > .row::before { content: ''; position: absolute; top: 0; left: calc(var(--bs-gutter-x) * .5); right: calc(var(--bs-gutter-x) * .5); width: auto; max-width: none; padding: 0; margin: 0; border-top: 1px solid var(--linea); }
+.elenco > .row::before, .indice summary::before { content: ''; position: absolute; top: 0; left: calc(var(--bs-gutter-x) * .5); right: calc(var(--bs-gutter-x) * .5); width: auto; max-width: none; padding: 0; margin: 0; border-top: 1px solid var(--linea); }
 .elenco dd { color: var(--grigio); }
 
 /* indice dei progetti */
 .indice { margin-top: 40px; }
-.indice > .row { position: relative; align-items: center; padding: 20px 0; transition: color .2s; }
+.indice summary { position: relative; align-items: center; padding: 20px 0; list-style: none; cursor: pointer; transition: color .2s; }
+.indice summary::-webkit-details-marker { display: none; }
 .indice .cifra { font: 500 clamp(52px, 11vw, 150px)/.9 'Urbanist', sans-serif; letter-spacing: -.05em; }
 .indice .voce { font: 500 clamp(26px, 2.4vw, 34px)/1.15 var(--titoli); }
-.indice > .row:hover { color: var(--arancio); }
+.indice summary:hover, .indice [open] > summary, .scaletta a:hover { color: var(--arancio); }
+.freccetta { display: inline-block; width: .8em; height: .8em; margin-left: .5em; vertical-align: -.08em; fill: none; stroke: var(--arancio); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; transition: rotate .35s; }
+[open] > summary .freccetta { rotate: 180deg; }
+/* la scaletta: i progetti di quel tipo, ognuno porta alla sua sezione */
+.scaletta { padding-bottom: 28px; }
+.scaletta a { position: relative; align-items: baseline; padding: 14px 0; transition: color .2s; }
+.scaletta a::before { content: ''; position: absolute; top: 0; left: calc(25% + var(--bs-gutter-x) * .5); right: calc(var(--bs-gutter-x) * .5); width: auto; max-width: none; padding: 0; margin: 0; border-top: 1px solid var(--linea); }
+.scaletta span:last-child { color: var(--grigio); }
+/* si apre scivolando; dove il browser non lo sa fare, si apre e basta */
+@media (prefers-reduced-motion: no-preference) {
+  .indice { interpolate-size: allow-keywords; }
+  .indice details::details-content { height: 0; overflow: clip; transition: height .4s cubic-bezier(.2, .7, .2, 1), content-visibility .4s allow-discrete; }
+  .indice details[open]::details-content { height: auto; }
+}
 
 /* ---------- 6. progetti ---------- */
-.prodotto { padding-top: 56px; }
+.prodotto { padding-top: 56px; scroll-margin-top: 32px; }
 .prodotto + .prodotto { margin-top: 56px; border-top: 1px solid var(--linea); }
 .genere { color: var(--arancio); }
 .testata { row-gap: 16px; align-items: end; }
@@ -320,7 +334,7 @@ html:has(.zoom[open]) { overflow: hidden; }
   .scena .elenco > .row::before { border-color: #8A8A8A; }
   .scena .elenco > .row { padding: 14px 0; }
   .contatti { padding-top: 120px; }
-  .prodotto { padding-top: 88px; }
+  .prodotto { padding-top: 88px; scroll-margin-top: 0px; }
   .zoom-scena img { width: min(100vw - 208px, 82vh * var(--l) / var(--a), var(--max)); }
   .zoom-tasto { width: 56px; height: 56px; }
   .zoom-chiudi { top: 24px; right: 24px; }
