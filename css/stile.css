@@ -178,6 +178,10 @@ figcaption { margin-top: 10px; color: var(--grigio); }
 .libro-destra { background: repeating-linear-gradient(90deg, #F6F6F6 0 1px, #B9B9B9 1px 2px); }
 .libro-sopra, .libro-sotto { left: 0; right: 0; top: 50%; height: var(--s); margin-top: calc(var(--s) / -2); background: repeating-linear-gradient(#F6F6F6 0 1px, #B9B9B9 1px 2px); }
 
+/* il simbolo sotto la rivista: dice che si può girare */
+.libro-ruota { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 36px; pointer-events: none; }
+.libro-ruota svg { width: 32px; height: 24px; fill: none; stroke: var(--arancio); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
 /* il lettore: --pl e --pa (larghezza e altezza di una pagina) le scrive js/libro.js */
 .lettore-scena { position: absolute; inset: 0; overflow: hidden; perspective: 3600px; touch-action: none; cursor: pointer; user-select: none; -webkit-user-select: none; }
 .lettore-scena.lente { cursor: move; }

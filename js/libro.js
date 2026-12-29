@@ -10,7 +10,8 @@
 
   /* ---------- chiusa: si gira trascinando ---------- */
   const libro = document.querySelector('.libro'), corpo = libro.firstElementChild;
-  let giro = { x: 8, y: -32 }, spinta = { x: 0, y: 0 }, mano = null, giri = 0;
+  const POSA = { x: 8, y: -32 };        // la posizione di partenza, dove torna da sola
+  let giro = { x: POSA.x, y: POSA.y }, ritorno = 0, spinta = { x: 0, y: 0 }, mano = null, giri = 0;
 
   function misuraLibro() {
     const l = corpo.offsetWidth / 2, a = corpo.offsetHeight / 2;
@@ -24,15 +25,29 @@
     libro.style.setProperty('--rx', giro.x + 'deg');
     libro.style.setProperty('--ry', giro.y + 'deg');
   }
+  // quando non la si tocca più torna alla posizione di partenza, per la strada più corta
+  function torna() {
+    const da = { x: giro.x, y: giro.y }, t0 = performance.now();
+    const x = POSA.x - da.x, y = ((POSA.y - da.y) % 360 + 540) % 360 - 180;
+    const durata = calma.matches ? 0 : 700 + 4 * Math.abs(y);
+    (function passo(t) {
+      const k = durata ? limita((t - t0) / durata, 0, 1) : 1, q = k * k * (3 - 2 * k);
+      gira(da.y + y * q - giro.y, da.x + x * q - giro.x);
+      if (k < 1) giri = requestAnimationFrame(passo); else { giri = 0; giro.y = POSA.y; }
+    })(t0);
+  }
+  function aspetta(ms) { clearTimeout(ritorno); ritorno = setTimeout(torna, ms); }
+  function blocca() { clearTimeout(ritorno); cancelAnimationFrame(giri); giri = 0; }
   // lasciata andare, continua per inerzia e rallenta
   function inerzia() {
-    if (mano || Math.abs(spinta.x) + Math.abs(spinta.y) < .05) { giri = 0; return; }
+    if (Math.abs(spinta.x) + Math.abs(spinta.y) < .3) { giri = 0; aspetta(400); return; }
     spinta.x *= .95; spinta.y *= .9;
     gira(spinta.x, spinta.y);
     giri = requestAnimationFrame(inerzia);
   }
   libro.addEventListener('pointerdown', function (e) {
     if (e.button !== 0 || mano) return;
+    blocca();
     mano = { id: e.pointerId, x: e.clientX, y: e.clientY };
     spinta = { x: 0, y: 0 };
     libro.setPointerCapture(e.pointerId);
@@ -47,13 +62,15 @@
   libro.addEventListener('lostpointercapture', function () {
     mano = null;
     libro.classList.remove('presa');
-    if (!calma.matches && !giri) giri = requestAnimationFrame(inerzia);
+    if (calma.matches) aspetta(400); else giri = requestAnimationFrame(inerzia);
   });
   libro.addEventListener('keydown', function (e) {
     const passo = { ArrowLeft: [-15, 0], ArrowRight: [15, 0], ArrowUp: [0, 8], ArrowDown: [0, -8] }[e.key];
     if (!passo) return;
     e.preventDefault();
+    blocca();
     gira(passo[0], passo[1]);
+    aspetta(1500);
   });
   misuraLibro();
   new ResizeObserver(misuraLibro).observe(libro);
