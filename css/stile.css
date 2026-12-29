@@ -149,6 +149,27 @@ figcaption { margin-top: 10px; color: var(--grigio); }
 .nastro-fila figure { flex: none; width: min(68vw, 380px); scroll-snap-align: start; }
 .nastro-grafiche figure { width: min(80vw, 560px); }
 
+/* lo striscione: pagine attaccate, senza spazio in mezzo */
+.nastro.nastro-steso .nastro-fila { gap: 0; }
+.nastro-steso figure { width: min(84vw, 620px); }
+.nastro-steso .nastro-fila img:hover { scale: none; }
+
+/* il leporello in 3D: --lp è la larghezza di un pannello; posizioni e angoli li scrive js/leporello.js */
+.leporello-testa { margin-top: 40px; }
+.leporello-testa .nastro-tasto { display: grid; }
+.leporello { --lp: min(62vw, 430px); position: relative; height: calc(var(--lp) * 1.12); margin: 0 calc(50% - 50vw); overflow: hidden; perspective: 1700px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.leporello:focus-visible { outline-offset: -4px; }
+.leporello.presa { cursor: grabbing; }
+.leporello-corpo { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(-9deg); }
+.pannello { position: absolute; left: 0; top: calc(var(--lp) * -.3525); width: var(--lp); height: calc(var(--lp) * .705); transform-origin: 0 50%; transform-style: preserve-3d; }
+.pannello > * { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.pannello img { object-fit: cover; }
+/* il retro del foglio non è stampato */
+.pannello b { background: linear-gradient(100deg, #E9E9E7, #F7F7F5 45%, #DEDEDC); transform: rotateY(180deg); }
+.pannello i { background: #000; opacity: var(--buio, 0); box-shadow: inset 0 0 0 1px #FFF; }
+.leporello-nota { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 0; }
+.leporello-nota svg { width: 32px; height: 24px; fill: none; stroke: var(--arancio); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
 /* riviste in 3D: --s è lo spessore, --rx e --ry l'inclinazione (le scrive js/riviste.js).
    Su telefono si sovrappongono a ventaglio, da tablet in su stanno in fila */
 .riviste { --s: 7px; --rx: 6deg; --ry: -28deg; display: flex; justify-content: center; margin-top: 32px; padding: 24px 0; touch-action: pan-y; }
@@ -305,6 +326,7 @@ html:has(.zoom[open]) { overflow: hidden; }
   .lettore-lente { top: 24px; right: 92px; }
   .vetrina { margin-top: 56px; }
   .nastro { margin-top: 64px; }
+  .leporello-testa { margin-top: 64px; }
   .zoom-indietro { left: 24px; }
   .zoom-avanti { right: 24px; }
   .zoom-conto { bottom: 24px; }
