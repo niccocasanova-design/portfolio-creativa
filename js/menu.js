@@ -11,6 +11,20 @@ tasto.addEventListener('click', function () { apri(!barra.classList.contains('ap
 document.querySelectorAll('.barra a').forEach(function (a) { a.addEventListener('click', function () { apri(false); }); });
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') apri(false); });
 
+// i link interni scorrono alla sezione senza scriverla nell'indirizzo: così il link copiato resta pulito
+document.addEventListener('click', function (e) {
+  const link = e.target.closest('a[href^="#"]');
+  if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  const sezione = document.querySelector(link.getAttribute('href'));
+  if (!sezione) return;
+  e.preventDefault();
+  sezione.scrollIntoView();
+  // chi usa la tastiera riparte da qui
+  sezione.tabIndex = -1;
+  sezione.style.outline = 'none';
+  sezione.focus({ preventScroll: true });
+});
+
 // sulle parti chiare si vede solo il testo del menu, sul nero la barra è nera
 const chiare = [...document.querySelectorAll('.scena, .controluce, .contatti')];
 const contenuti = [...document.querySelectorAll('.scena .titolone span, .scena .inverso:not(span), .nome, .home .pulsante, .colonna, .controluce .container > .row, .persona img, .figura, .contatti .container > .row')];

@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- il sito parte sempre dall'inizio: niente ritorno al punto di prima, niente #sezione nel link -->
+  <script>
+    history.scrollRestoration = 'manual';
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  </script>
   <title>Niccolò Casanova, studente di design</title>
   <meta name="description" content="Portfolio di Niccolò Casanova, studente di design: riviste, identità visive, grafica per felpe e illustrazioni vettoriali.">
   <meta name="theme-color" content="#FFFFFF">
@@ -345,7 +350,7 @@
     <p class="zoom-conto" aria-live="polite"></p>
   </dialog>
 
-  <script src="js/menu.js?v=3"></script>
+  <script src="js/menu.js?v=4"></script>
   <script src="js/sagoma-dati.js?v=2"></script>
   <script src="js/sagoma.js?v=3"></script>
   <script src="js/riviste.js?v=3"></script>
