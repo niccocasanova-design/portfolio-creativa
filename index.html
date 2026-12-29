@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Urbanist:wght@500;600&display=swap">
   <link rel="stylesheet" href="css/bootstrap-grid.css">
-  <link rel="stylesheet" href="css/stile.css?v=4">
+  <link rel="stylesheet" href="css/stile.css?v=5">
 </head>
 <body>
 
@@ -158,19 +158,29 @@
             <p class="col-lg-3 genere">Grafica per felpe</p>
             <p class="col-lg-3">Una grafica da stampare sulla schiena, in sei combinazioni di colore.</p>
           </div>
-          <div class="row griglia">
-            <figure class="col-6 col-lg-4"><img src="img/bunker/felpa-nera.webp" alt="Felpa nera vista di schiena, grafica bianca" width="1086" height="1448" loading="lazy"><figcaption>Nero</figcaption></figure>
-            <figure class="col-6 col-lg-4"><img src="img/bunker/felpa-blu.webp" alt="Felpa blu vista di schiena, grafica gialla" width="1086" height="1448" loading="lazy"><figcaption>Blu</figcaption></figure>
-            <figure class="col-6 col-lg-4"><img src="img/bunker/felpa-bordeaux.webp" alt="Felpa bordeaux vista di schiena, grafica azzurra" width="1086" height="1448" loading="lazy"><figcaption>Bordeaux</figcaption></figure>
-            <figure class="col-6 col-lg-4"><img src="img/bunker/felpa-grigia.webp" alt="Felpa grigio scuro vista di schiena, grafica gialla" width="1086" height="1448" loading="lazy"><figcaption>Grigio</figcaption></figure>
-            <figure class="col-6 col-lg-4"><img src="img/bunker/felpa-grigio-chiaro.webp" alt="Felpa grigio chiaro vista di schiena, grafica rossa" width="1086" height="1448" loading="lazy"><figcaption>Grigio chiaro</figcaption></figure>
-            <figure class="col-6 col-lg-4"><img src="img/bunker/felpa-bianca.webp" alt="Felpa bianca vista di schiena, grafica nera" width="1086" height="1448" loading="lazy"><figcaption>Bianco</figcaption></figure>
-            <figure class="col-6 col-md-4"><img src="img/bunker/grafica-nero.webp?v=2" alt="La grafica di Bunker Studios: un globo con la scritta al centro e due gruppi di stelle, bianco su nero" width="1600" height="1132" loading="lazy"><figcaption>Bianco su nero</figcaption></figure>
-            <figure class="col-6 col-md-4"><img src="img/bunker/grafica-blu.webp" alt="Grafica gialla su blu" width="1600" height="1132" loading="lazy"><figcaption>Giallo su blu</figcaption></figure>
-            <figure class="col-6 col-md-4"><img src="img/bunker/grafica-bordeaux.webp" alt="Grafica azzurra su bordeaux" width="1600" height="1132" loading="lazy"><figcaption>Azzurro su bordeaux</figcaption></figure>
-            <figure class="col-6 col-md-4"><img src="img/bunker/grafica-grigio.webp" alt="Grafica gialla su grigio" width="1600" height="1132" loading="lazy"><figcaption>Giallo su grigio</figcaption></figure>
-            <figure class="col-6 col-md-4"><img src="img/bunker/grafica-grigio-chiaro.webp" alt="Grafica rossa su grigio chiaro" width="1600" height="1132" loading="lazy"><figcaption>Rosso su grigio chiaro</figcaption></figure>
-            <figure class="col-6 col-md-4"><img src="img/bunker/grafica-bianco.webp" alt="Grafica nera su bianco" width="1600" height="1132" loading="lazy"><figcaption>Nero su bianco</figcaption></figure>
+          <!-- due file che scorrono di lato: dita, touchpad, mouse o frecce (js/nastro.js).
+               Per aggiungere un'immagine basta una <figure> in più -->
+          <div class="nastro nastro-felpe">
+            <div class="nastro-testa"><h4 class="computer">Felpe</h4><button class="nastro-tasto" type="button" aria-label="Felpe: indietro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3M10 5L3 12L10 19"/></svg></button><button class="nastro-tasto" type="button" aria-label="Felpe: avanti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21M14 5L21 12L14 19"/></svg></button></div>
+            <div class="nastro-fila griglia">
+              <figure><img src="img/bunker/felpa-nera.webp" alt="Felpa nera vista di schiena, grafica bianca" width="1086" height="1448" loading="lazy"><figcaption>Nero</figcaption></figure>
+              <figure><img src="img/bunker/felpa-blu.webp" alt="Felpa blu vista di schiena, grafica gialla" width="1086" height="1448" loading="lazy"><figcaption>Blu</figcaption></figure>
+              <figure><img src="img/bunker/felpa-bordeaux.webp" alt="Felpa bordeaux vista di schiena, grafica azzurra" width="1086" height="1448" loading="lazy"><figcaption>Bordeaux</figcaption></figure>
+              <figure><img src="img/bunker/felpa-grigia.webp" alt="Felpa grigio scuro vista di schiena, grafica gialla" width="1086" height="1448" loading="lazy"><figcaption>Grigio</figcaption></figure>
+              <figure><img src="img/bunker/felpa-grigio-chiaro.webp" alt="Felpa grigio chiaro vista di schiena, grafica rossa" width="1086" height="1448" loading="lazy"><figcaption>Grigio chiaro</figcaption></figure>
+              <figure><img src="img/bunker/felpa-bianca.webp" alt="Felpa bianca vista di schiena, grafica nera" width="1086" height="1448" loading="lazy"><figcaption>Bianco</figcaption></figure>
+            </div>
+          </div>
+          <div class="nastro nastro-grafiche">
+            <div class="nastro-testa"><h4 class="computer">Grafiche</h4><button class="nastro-tasto" type="button" aria-label="Grafiche: indietro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3M10 5L3 12L10 19"/></svg></button><button class="nastro-tasto" type="button" aria-label="Grafiche: avanti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21M14 5L21 12L14 19"/></svg></button></div>
+            <div class="nastro-fila griglia">
+              <figure><img src="img/bunker/grafica-nero.webp?v=2" alt="La grafica di Bunker Studios: un globo con la scritta al centro e due gruppi di stelle, bianco su nero" width="1600" height="1132" loading="lazy"><figcaption>Bianco su nero</figcaption></figure>
+              <figure><img src="img/bunker/grafica-blu.webp" alt="Grafica gialla su blu" width="1600" height="1132" loading="lazy"><figcaption>Giallo su blu</figcaption></figure>
+              <figure><img src="img/bunker/grafica-bordeaux.webp" alt="Grafica azzurra su bordeaux" width="1600" height="1132" loading="lazy"><figcaption>Azzurro su bordeaux</figcaption></figure>
+              <figure><img src="img/bunker/grafica-grigio.webp" alt="Grafica gialla su grigio" width="1600" height="1132" loading="lazy"><figcaption>Giallo su grigio</figcaption></figure>
+              <figure><img src="img/bunker/grafica-grigio-chiaro.webp" alt="Grafica rossa su grigio chiaro" width="1600" height="1132" loading="lazy"><figcaption>Rosso su grigio chiaro</figcaption></figure>
+              <figure><img src="img/bunker/grafica-bianco.webp" alt="Grafica nera su bianco" width="1600" height="1132" loading="lazy"><figcaption>Nero su bianco</figcaption></figure>
+            </div>
           </div>
         </article>
       </div>
@@ -269,6 +279,7 @@
   <script src="js/sagoma.js?v=3"></script>
   <script src="js/riviste.js?v=3"></script>
   <script src="js/libro.js?v=5"></script>
-  <script src="js/zoom.js?v=3"></script>
+  <script src="js/nastro.js?v=1"></script>
+  <script src="js/zoom.js?v=4"></script>
 </body>
 </html>

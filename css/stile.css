@@ -136,6 +136,21 @@ figcaption { margin-top: 10px; color: var(--grigio); }
   .programmi img:hover { scale: 1.12; }
 }
 
+/* file che scorrono di lato: arrivano ai bordi dello schermo, la prima immagine è allineata ai testi */
+.nastro { --bordo: calc(50vw - 50%); margin-top: 40px; }
+.nastro-testa { display: flex; align-items: center; gap: 12px; }
+.nastro-testa h4 { margin: 0 auto 0 0; }
+.nastro-tasto { display: none; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--arancio); color: var(--nero); cursor: pointer; transition: background .2s, opacity .2s; }
+.nastro-tasto:hover { background: var(--bianco); }
+.nastro-tasto:disabled { opacity: .3; background: var(--arancio); cursor: default; }
+.nastro-tasto svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; }
+.nastro .nastro-fila { display: flex; gap: 16px; margin: 4px calc(var(--bordo) * -1) 0; padding: 14px var(--bordo); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.nastro-fila::-webkit-scrollbar { display: none; }
+.nastro-fila.presa { scroll-snap-type: none; user-select: none; -webkit-user-select: none; }
+.nastro-fila.presa img { cursor: grabbing; }
+.nastro-fila figure { flex: none; width: min(68vw, 380px); scroll-snap-align: start; }
+.nastro-grafiche figure { width: min(80vw, 560px); }
+
 /* riviste in 3D: --s è lo spessore, --rx e --ry l'inclinazione (le scrive js/riviste.js).
    Su telefono si sovrappongono a ventaglio, da tablet in su stanno in fila */
 .riviste { --s: 7px; --rx: 6deg; --ry: -28deg; display: flex; justify-content: center; margin-top: 32px; padding: 24px 0; touch-action: pan-y; }
@@ -153,6 +168,8 @@ figcaption { margin-top: 10px; color: var(--grigio); }
 .pagine-sopra, .pagine-sotto { left: 0; right: 0; top: 50%; height: var(--s); margin-top: calc(var(--s) / -2); background: repeating-linear-gradient(#F4F1EA 0 1px, #BDB8AE 1px 2px); }
 @property --su { syntax: '<length>'; inherits: true; initial-value: 0px; }
 @media (min-width: 768px) {
+  .nastro-tasto { display: grid; }
+  .nastro .nastro-fila { gap: 24px; }
   .riviste { --s: 12px; gap: 24px; margin-top: 48px; padding: 32px 0; }
   .rivista { flex: 1; width: auto; }
   .rivista + .rivista { margin-left: 0; }
@@ -289,6 +306,7 @@ html:has(.zoom[open]) { overflow: hidden; }
   .zoom-indietro, .zoom-avanti { bottom: calc(50% - 28px); }
   .lettore-lente { top: 24px; right: 92px; }
   .vetrina { margin-top: 56px; }
+  .nastro { margin-top: 64px; }
   .zoom-indietro { left: 24px; }
   .zoom-avanti { right: 24px; }
   .zoom-conto { bottom: 24px; }

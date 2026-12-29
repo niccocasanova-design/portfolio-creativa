@@ -67,7 +67,8 @@
     if (chiusura || !zoom.open) return;
     // se si è sfogliato fino a un'immagine fuori schermo, la pagina la raggiunge
     const r = miniatura.getBoundingClientRect();
-    if (r.bottom < 72 || r.top > window.innerHeight) miniatura.scrollIntoView({ block: 'center', behavior: 'instant' });
+    const fuori = r.bottom < 72 || r.top > window.innerHeight;
+    if (fuori || r.left < 0 || r.right > window.innerWidth) miniatura.scrollIntoView({ block: fuori ? 'center' : 'nearest', inline: 'center', behavior: 'instant' });
     if (calma.matches) { zoom.close(); return; }
     chiusura = true;
     presa = null;
