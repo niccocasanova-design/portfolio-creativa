@@ -159,6 +159,52 @@ figcaption { margin-top: 10px; color: var(--grigio); }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .rivista:hover { --su: 70px; z-index: 1; } }
 
+/* la rivista FOMO chiusa: --s è lo spessore, --rx e --ry la rotazione (le scrive js/libro.js) */
+.vetrina { row-gap: 24px; align-items: center; margin-top: 32px; }
+.vetrina .pulsante { margin-top: 24px; border: 0; background: var(--arancio); color: var(--nero); font: inherit; font-weight: 600; cursor: pointer; }
+.vetrina .pulsante:hover { background: var(--bianco); }
+.libro { --s: 14px; --rx: 8deg; --ry: -32deg; width: min(66%, 340px); margin: 0 auto; padding: 24px 0; perspective: 1400px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.libro.presa { cursor: grabbing; }
+.libro-corpo { position: relative; aspect-ratio: 1200 / 1697; transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateY(var(--ry)); }
+.libro-corpo > * { position: absolute; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.libro-fronte, .libro-retro { inset: 0; }
+.libro-fronte { transform: translateZ(calc(var(--s) / 2)); }
+.libro-retro { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+.libro-fronte::after, .libro-retro::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / .3), rgb(255 255 255 / .3) 1.4%, rgb(0 0 0 / .14) 3.4%, transparent 12%, transparent 70%, rgb(0 0 0 / .12)); }
+/* il retro è nero come la pagina: un po' di luce ai bordi lo stacca dal fondo */
+.libro-retro::after { background: linear-gradient(110deg, rgb(255 255 255 / .2), transparent 45%, rgb(255 255 255 / .12)); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .22); }
+.libro-dorso, .libro-destra { top: 0; bottom: 0; left: 50%; width: var(--s); margin-left: calc(var(--s) / -2); }
+.libro-dorso { background: linear-gradient(90deg, #BDBDBD, #F2F2F2 40%, #C9C9C9); }
+.libro-destra { background: repeating-linear-gradient(90deg, #F6F6F6 0 1px, #B9B9B9 1px 2px); }
+.libro-sopra, .libro-sotto { left: 0; right: 0; top: 50%; height: var(--s); margin-top: calc(var(--s) / -2); background: repeating-linear-gradient(#F6F6F6 0 1px, #B9B9B9 1px 2px); }
+
+/* il lettore: --pl e --pa (larghezza e altezza di una pagina) le scrive js/libro.js */
+.lettore-scena { position: absolute; inset: 0; overflow: hidden; perspective: 3600px; touch-action: none; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.lettore-scena.lente { cursor: move; }
+.lettore-libro { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+.pagina { position: absolute; top: calc(var(--pa) / -2); width: var(--pl); height: var(--pa); background: var(--bianco); }
+.pagina[hidden] { display: none; }
+.pagina.retro { outline: 1px solid rgb(255 255 255 / .3); }
+.pagina img { height: 100%; }
+.sinistra { right: 0; box-shadow: calc(var(--fogli-sx) * -1) 0 0 #CFCFCF, calc(var(--fogli-sx) * -1 - 1px) 0 0 #8A8A8A; }
+.destra { left: 0; box-shadow: var(--fogli-dx) 0 0 #CFCFCF, calc(var(--fogli-dx) + 1px) 0 0 #8A8A8A; }
+/* la piega al centro e l'ombra del foglio che passa */
+.pagina::after { content: ''; position: absolute; inset: 0; }
+.sinistra::after { background: linear-gradient(270deg, rgb(0 0 0 / .34), rgb(0 0 0 / .08) 6%, transparent 16%), rgb(0 0 0 / var(--ombra-sx, 0)); }
+.destra::after { background: linear-gradient(90deg, rgb(0 0 0 / .34), rgb(0 0 0 / .08) 6%, transparent 16%), rgb(0 0 0 / var(--ombra-dx, 0)); }
+/* il foglio che si volta è fatto di strisce una dentro l'altra: ognuna piega un po' di più */
+.striscia { position: absolute; top: 0; left: var(--passo); width: var(--passo); height: var(--pa); transform-origin: 0 50%; transform-style: preserve-3d; }
+.striscia.prima { top: calc(var(--pa) / -2); left: 0; }
+.striscia > b { position: absolute; inset: 0 -1.5px 0 0; background: #FFF 0 0 / var(--pl) var(--pa) no-repeat; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.striscia > b + b { inset: 0 0 0 -1.5px; transform: rotateY(180deg); }
+.striscia > b::after { content: ''; position: absolute; inset: 0; background: rgb(0 0 0 / var(--buio, 0)); }
+.lettore-lente { top: 16px; right: 76px; }
+.lettore-lente[aria-pressed=true] .piu { display: none; }
+/* con la lente la pagina passa sotto al numero: la pastiglia nera lo tiene leggibile */
+dialog.lettore { background: var(--nero); }
+.lettore .zoom-conto { width: max-content; margin-inline: auto; padding: 4px 14px; border-radius: 99px; background: rgb(0 0 0 / .75); }
+.lettore .zoom-tasto:disabled { opacity: .3; cursor: default; background: var(--arancio); }
+
 /* immagine ingrandita: --l, --a e --max (larghezza, altezza e larghezza massima) li scrive js/zoom.js */
 html:has(.zoom[open]) { overflow: hidden; }
 .zoom { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: rgba(0, 0, 0, .95); color: var(--bianco); }
@@ -237,6 +283,8 @@ html:has(.zoom[open]) { overflow: hidden; }
   .zoom-tasto { width: 56px; height: 56px; }
   .zoom-chiudi { top: 24px; right: 24px; }
   .zoom-indietro, .zoom-avanti { bottom: calc(50% - 28px); }
+  .lettore-lente { top: 24px; right: 92px; }
+  .vetrina { margin-top: 56px; }
   .zoom-indietro { left: 24px; }
   .zoom-avanti { right: 24px; }
   .zoom-conto { bottom: 24px; }
