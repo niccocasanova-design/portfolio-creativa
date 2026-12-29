@@ -20,6 +20,12 @@
     indice = gruppo.indexOf(immagine);
     grande.src = immagine.currentSrc || immagine.src;
     grande.alt = immagine.alt;
+    // data-grande: la versione più definita, caricata solo quando si ingrandisce
+    if (immagine.dataset.grande) {
+      const definita = new Image();
+      definita.src = immagine.dataset.grande;
+      definita.decode().then(function () { if (miniatura === immagine) grande.src = definita.src; }).catch(function () {});
+    }
     grande.style.setProperty('--l', immagine.naturalWidth);
     grande.style.setProperty('--a', immagine.naturalHeight);
     grande.style.setProperty('--max', immagine.naturalWidth * 1.6 + 'px');   // oltre si sgrana
